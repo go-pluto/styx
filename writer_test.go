@@ -22,7 +22,7 @@ func TestCSVWriter(t *testing.T) {
 	}}
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvWriter(buf, res))
-	assert.Equal(t, "1502749393,42\n", buf.String())
+	assert.Equal(t, "1502749393;42\n", buf.String())
 
 	// One result with multiple time series
 	res = []Result{{
@@ -35,7 +35,7 @@ func TestCSVWriter(t *testing.T) {
 			"1502749395": "5",
 		},
 	}}
-	expected := "1502749391,1\n1502749392,2\n1502749393,3\n1502749394,4\n1502749395,5\n"
+	expected := "1502749391;1\n1502749392;2\n1502749393;3\n1502749394;4\n1502749395;5\n"
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvWriter(buf, res))
 	assert.Equal(t, expected, buf.String())
@@ -60,7 +60,7 @@ func TestCSVWriter(t *testing.T) {
 			"1502749394": "9",
 		},
 	}}
-	expected = "1502749390,0,5\n1502749391,1,6\n1502749392,2,7\n1502749393,3,8\n1502749394,4,9\n"
+	expected = "1502749390;0;5\n1502749391;1;6\n1502749392;2;7\n1502749393;3;8\n1502749394;4;9\n"
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvWriter(buf, res))
 	assert.Equal(t, expected, buf.String())
@@ -85,7 +85,7 @@ func TestCSVWriter(t *testing.T) {
 			"1502749394": "9",
 		},
 	}}
-	expected = "1502749390,0,5\n1502749391,,6\n1502749392,2,7\n1502749393,3,8\n1502749394,4,9\n1502749396,10,\n"
+	expected = "1502749390;0;5\n1502749391;;6\n1502749392;2;7\n1502749393;3;8\n1502749394;4;9\n1502749396;10;\n"
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvWriter(buf, res))
 	assert.Equal(t, expected, buf.String())
@@ -106,7 +106,7 @@ func TestCSVHeaderWriter(t *testing.T) {
 	}}
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvHeaderWriter(buf, res))
-	assert.Equal(t, "Time,foobar\n", buf.String())
+	assert.Equal(t, "Time;foobar\n", buf.String())
 
 	// Two results with multiple time series
 	res = []Result{{
@@ -120,7 +120,7 @@ func TestCSVHeaderWriter(t *testing.T) {
 			"1502749390": "5",
 		},
 	}}
-	expected := "Time,foobar,foobaz\n"
+	expected := "Time;foobar;foobaz\n"
 	buf = bytes.NewBuffer(nil)
 	assert.NoError(t, csvHeaderWriter(buf, res))
 	assert.Equal(t, expected, buf.String())

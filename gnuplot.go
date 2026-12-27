@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"io"
+	"os"
 	"strings"
 	"time"
 
@@ -33,11 +35,15 @@ func gnuplotAction(c *cli.Context) error {
 		return err
 	}
 
+	return writeGnuplot(os.Stdout, results)
+}
+
+func writeGnuplot(w io.Writer, results []Result) error {
 	header := "set grid\n" +
 		"set key left top\n" +
 		"set xdata time\n" +
 		"set timefmt '%s'\n" +
-		"set datafile separator ','\n"
+		"set datafile separator '" + csvSeparator + "'\n"
 
 	buf := bytes.NewBufferString(header)
 
@@ -58,9 +64,8 @@ func gnuplotAction(c *cli.Context) error {
 	}
 	buf.WriteString("\n")
 
-	fmt.Printf("%s\n", buf.String())
-
-	return nil
+	_, err := fmt.Fprintln(w, buf.String())
+	return err
 }
 
 func escapeMetricName(name string) string {
